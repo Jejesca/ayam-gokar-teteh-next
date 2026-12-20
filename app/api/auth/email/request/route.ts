@@ -58,7 +58,9 @@ export async function POST(request: Request) {
 
   try {
     await sendVerificationCode(parsed.data.new_email, code);
-  } catch {
+  } catch (error) {
+    const smtpError = error as { code?: string; message?: string };
+    console.error('SMTP error email baru:', smtpError.code ?? smtpError.message);
     return NextResponse.json({ error: 'Gagal mengirim kode ke email baru.' }, { status: 500 });
   }
 

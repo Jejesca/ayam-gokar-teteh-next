@@ -38,7 +38,9 @@ export async function POST(request: Request) {
 
   try {
     await sendResetCode(user.email, code);
-  } catch {
+  } catch (error) {
+    const smtpError = error as { code?: string; message?: string };
+    console.error('SMTP error pemulihan:', smtpError.code ?? smtpError.message);
     console.error('Gagal mengirim email pemulihan.');
   }
 
