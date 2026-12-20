@@ -30,7 +30,7 @@ export default async function PesanPage({ searchParams }: { searchParams: Search
         <div className="page-head">
           <div className="page-head-copy">
             <h1 className="page-title">Pesan langsung</h1>
-            <p className="page-lede">Pilih menu, isi data pengantaran, lalu kirim pesanan tanpa keranjang.</p>
+            <p className="page-lede">Pilih menu, isi data pengantaran, lalu kirim pesanan langsung.</p>
           </div>
         </div>
 
