@@ -8,6 +8,7 @@ const links = [
   { href: '/admin/pesanan', label: 'Pesanan' },
   { href: '/admin/menu', label: 'Menu' },
   { href: '/admin/penjualan', label: 'Penjualan' },
+  { href: '/admin/ganti-sandi', label: 'Ganti sandi' },
 ];
 
 export default function AdminNav() {
