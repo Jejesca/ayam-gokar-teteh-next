@@ -1,2 +1,8 @@
 @import "tailwindcss";
 @import "./laravel.css";
+
+body:has(.admin-nav) .site-header,
+body:has(.admin-nav) .site-footer,
+body:has(.admin-nav) .skip-link {
+  display: none !important;
+}
