@@ -109,3 +109,10 @@ body:has(.admin-nav) .skip-link {
 .product-description {
   min-height: calc(1.55em * 2);
 }
+.product-body .product-bottom {
+  margin-top: auto !important;
+}
+
+.product-name {
+  min-height: calc(1.2em * 2);
+}
