@@ -29,6 +29,7 @@ export default async function EditMenuPage({ params }: Params) {
 
       <MenuForm
         action={`/api/admin/menu/${id}`}
+        redirectTo={`/admin/menu/${id}/edit?success=1`}
         submitLabel="Simpan perubahan"
         categories={categories.map((category) => ({ id: category.id.toString(), name: category.name }))}
         product={{

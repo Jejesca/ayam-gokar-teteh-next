@@ -1,3 +1,7 @@
+'use client';
+
+import { useState } from 'react';
+
 type Category = { id: string; name: string };
 
 type Product = {
@@ -9,19 +13,48 @@ type Product = {
   is_available: boolean;
 };
 
-export default function MenuForm({
-  action,
-  categories,
-  product,
-  submitLabel,
-}: {
+type MenuFormProps = {
   action: string;
+  redirectTo: string;
   categories: Category[];
   product?: Product;
   submitLabel: string;
-}) {
+};
+
+export default function MenuForm({ action, redirectTo, categories, product, submitLabel }: MenuFormProps) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+
+    const response = await fetch(action, {
+      method: 'POST',
+      body: new FormData(event.currentTarget),
+    });
+
+    setBusy(false);
+
+    if (!response.ok) {
+      setError('Gagal menyimpan menu.');
+      return;
+    }
+
+    const url = new URL(response.url);
+    const message = url.searchParams.get('error');
+
+    if (message) {
+      setError(message);
+      return;
+    }
+
+    window.location.assign(redirectTo);
+  }
+
   return (
-    <form action={action} method="POST" encType="multipart/form-data" className="surface-card">
+    <form className="surface-card" onSubmit={submit} noValidate>
       <h2 className="form-card-title">{submitLabel}</h2>
 
       <label className="field">
@@ -63,7 +96,11 @@ export default function MenuForm({
 
       <p className="field-hint">Format JPG, PNG, atau WebP. Maksimal 2 MB.</p>
 
-      <button className="btn btn-primary" type="submit">{submitLabel}</button>
+      <button className="btn btn-primary" type="submit" disabled={busy}>
+        {busy ? 'Menyimpan...' : submitLabel}
+      </button>
+
+      {error ? <p className="notice notice-error" role="alert">{error}</p> : null}
     </form>
   );
 }

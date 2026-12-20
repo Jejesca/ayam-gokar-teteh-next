@@ -17,6 +17,7 @@ export default async function TambahMenuPage() {
 
       <MenuForm
         action="/api/admin/menu"
+        redirectTo="/admin/menu?success=1"
         submitLabel="Simpan menu"
         categories={categories.map((category) => ({ id: category.id.toString(), name: category.name }))} />
     </section>
