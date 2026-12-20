@@ -25,5 +25,5 @@ export async function POST(request: Request, { params }: Params) {
     }
   }
 
-  return NextResponse.redirect(new URL('/admin/menu', request.headers.get('referer') ?? 'http://localhost:3000/admin/menu'));
+  return NextResponse.redirect(new URL('/admin/menu', request.url));
 }

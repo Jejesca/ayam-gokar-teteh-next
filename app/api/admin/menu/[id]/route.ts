@@ -7,8 +7,8 @@ export const runtime = 'nodejs';
 
 type Params = { params: Promise<{ id: string }> };
 
-function back(id: string, error?: string) {
-  const url = new URL(`/admin/menu/${id}/edit`, 'http://localhost:3000');
+function back(request: Request, id: string, error?: string) {
+  const url = new URL(`/admin/menu/${id}/edit`, request.url);
 
   if (error) url.searchParams.set('error', error);
   else url.searchParams.set('success', '1');
@@ -23,16 +23,16 @@ export async function POST(request: Request, { params }: Params) {
 
   const { id } = await params;
 
-  if (!/^\d+$/.test(id)) return back(id, 'Menu tidak ditemukan.');
+  if (!/^\d+$/.test(id)) return back(request, id, 'Menu tidak ditemukan.');
 
   const productId = BigInt(id);
   const existing = await prisma.products.findUnique({ where: { id: productId } });
 
-  if (!existing) return back(id, 'Menu tidak ditemukan.');
+  if (!existing) return back(request, id, 'Menu tidak ditemukan.');
 
   const parsed = await parseMenuForm(await request.formData());
 
-  if ('error' in parsed) return back(id, parsed.error);
+  if ('error' in parsed) return back(request, id, parsed.error);
 
   await prisma.products.update({
     where: { id: productId },
@@ -47,5 +47,5 @@ export async function POST(request: Request, { params }: Params) {
     },
   });
 
-  return back(id);
+  return back(request, id);
 }

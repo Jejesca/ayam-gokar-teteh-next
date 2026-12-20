@@ -13,7 +13,7 @@ const schema = z.object({
 type Params = { params: Promise<{ id: string }> };
 
 function back(request: Request, params: Record<string, string>) {
-  const url = new URL(request.headers.get('referer') ?? 'http://localhost:3000/admin/pesanan');
+  const url = new URL(request.headers.get('referer') ?? '/admin/pesanan', request.url);
 
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, value);

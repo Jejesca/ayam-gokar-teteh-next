@@ -5,8 +5,8 @@ import { getAdmin } from '@/lib/session';
 
 export const runtime = 'nodejs';
 
-function back(error?: string) {
-  const url = new URL('/admin/menu', 'http://localhost:3000');
+function back(request: Request, error?: string) {
+  const url = new URL('/admin/menu', request.url);
 
   if (error) url.searchParams.set('error', error);
   else url.searchParams.set('success', '1');
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
 
   const parsed = await parseMenuForm(await request.formData());
 
-  if ('error' in parsed) return back(parsed.error);
+  if ('error' in parsed) return back(request, parsed.error);
 
   const now = new Date();
 
@@ -39,5 +39,5 @@ export async function POST(request: Request) {
     },
   });
 
-  return back();
+  return back(request);
 }
