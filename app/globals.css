@@ -6,3 +6,103 @@ body:has(.admin-nav) .site-footer,
 body:has(.admin-nav) .skip-link {
   display: none !important;
 }
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .page-head,
+  .admin-head {
+    align-items: stretch;
+  }
+
+  .page-head {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .sales-chart {
+    display: flex;
+    height: auto;
+    align-items: stretch;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .sales-bar-item {
+    flex: 0 0 72px;
+    scroll-snap-align: start;
+  }
+
+  .sales-bar-track {
+    height: 110px;
+  }
+
+  .sales-bar-label,
+  .sales-bar-value {
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+  .top-products li {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .top-products li span:last-child {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .order-meta {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .status-form .field {
+    flex: 1 1 100%;
+  }
+
+  .status-form .btn,
+  .export-form .btn {
+    width: 100%;
+  }
+
+  .export-form,
+  .export-form .field {
+    width: 100%;
+  }
+
+  .export-form .field-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-tab {
+    flex: 1 1 auto;
+    padding-inline: 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .order-card,
+  .admin-stats,
+  .surface-card {
+    padding: 1rem;
+  }
+
+  .order-detail-name {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-tab {
+    padding-inline: 0.45rem;
+    font-size: 0.76rem;
+  }
+
+  .sales-bar-item {
+    flex-basis: 64px;
+  }
+}
