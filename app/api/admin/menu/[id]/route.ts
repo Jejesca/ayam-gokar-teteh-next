@@ -13,7 +13,7 @@ function back(request: Request, id: string, error?: string) {
   if (error) url.searchParams.set('error', error);
   else url.searchParams.set('success', '1');
 
-  return NextResponse.redirect(url);
+  return NextResponse.redirect(url, 303);
 }
 
 export async function POST(request: Request, { params }: Params) {

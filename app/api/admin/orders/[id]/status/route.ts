@@ -19,7 +19,7 @@ function back(request: Request, params: Record<string, string>) {
     url.searchParams.set(key, value);
   }
 
-  return NextResponse.redirect(url);
+  return NextResponse.redirect(url, 303);
 }
 
 export async function POST(request: Request, { params }: Params) {

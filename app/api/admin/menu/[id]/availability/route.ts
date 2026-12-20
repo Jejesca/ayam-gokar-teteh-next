@@ -25,5 +25,5 @@ export async function POST(request: Request, { params }: Params) {
     }
   }
 
-  return NextResponse.redirect(new URL('/admin/menu', request.url));
+  return NextResponse.redirect(new URL('/admin/menu', request.url), 303);
 }
