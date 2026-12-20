@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { ADMIN_COOKIE, isSecureCookie } from '@/lib/session';
 
-export async function POST() {
-  const response = NextResponse.json({ ok: true });
+export async function POST(request: Request) {
+  const response = NextResponse.redirect(new URL('/login', request.url));
 
   response.cookies.set(ADMIN_COOKIE, '', {
     httpOnly: true,
