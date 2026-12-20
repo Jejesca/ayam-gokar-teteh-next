@@ -77,7 +77,7 @@ export default async function SalesPage() {
           ))}
         </div>
 
-        <h3 className="order-menu-title">Menu paling banyak dipesan</h3>
+        <h3 className="order-menu-title mt-8">Menu paling banyak dipesan</h3>
 
         {topProducts.length === 0 ? (
           <p className="empty-state">Belum ada penjualan.</p>
