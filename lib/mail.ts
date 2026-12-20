@@ -23,11 +23,3 @@ export async function sendResetCode(email: string, code: string): Promise<void> 
   });
 }
 
-export async function sendVerificationCode(email: string, code: string): Promise<void> {
-  await createTransport().sendMail({
-    from: process.env.MAIL_FROM_ADDRESS ?? 'admin@ayamgokarteteh.test',
-    to: email,
-    subject: 'Kode verifikasi email admin',
-    text: `Kode verifikasi email Anda: ${code}. Berlaku 10 menit.`,
-  });
-}
